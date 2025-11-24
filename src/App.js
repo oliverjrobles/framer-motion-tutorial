@@ -3,7 +3,9 @@ import { motion } from "framer-motion";
 function App() {
   return (
     <div style={{ padding: "40px" }}>
-      <p>BLÅ: sat til at gentage animationen uendeligt med en duration længere tid end de to andre farver. Repeat type er sat til "loop", så den spiller bare om igen når animationen er færdig.</p>
+      <p className="text-lg">
+        <span className="text-blue-500 font-bold">BLÅ:</span> sat til at gentage animationen uendeligt med en duration længere tid end de to andre farver. Repeat type er sat til "loop", så den spiller bare om igen når animationen er færdig.
+      </p>
       <motion.div
         initial={{ opacity: 0, x: -100 }}
         animate={{ opacity: 1, x: 0 }}
@@ -20,7 +22,9 @@ function App() {
           margin: "0 auto",
         }}
       />
-      <p>PINK: Duration sat på lidt kortere tid (1.2). Gentagelses funktion sat på gentag igen. RepeatType sat på reverse denne gang så den går frem og tilbage i stedet for at starte animationen om igen fra start. </p>
+      <p className="text-lg">
+        <span className="text-pink-500 font-bold">PINK:</span> Duration sat på lidt kortere tid (1.2s). Gentagelses funktion sat på gentag igen. RepeatType sat på reverse denne gang, så den går frem og tilbage i stedet for at starte animationen om igen fra start.
+      </p>
       <motion.div
         initial={{ opacity: 0, x: -100 }}
         animate={{ opacity: 1, x: 0 }}
@@ -37,11 +41,17 @@ function App() {
           borderRadius: "10px",
         }}
       />
-      <p>grøn</p>
+      <p className="text-lg">
+        <span className="text-green-500 font-bold">Grøn:</span> Animationen spejler hele animationens keyframes. Det ligner reverse – men er IKKE det samme. "Mirror" er blevet brugt i denne repeatType.
+      </p>
       <motion.div
-        initial={{ opacity: 0, x: -100 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1.4 }}
+        initial={{ opacity: 20, x: -100 }}
+        animate={{ scale: [1, 1.2, 0.8] }}
+        transition={{
+          duration: 2,
+          repeat: Infinity,
+          repeatType: "mirror",
+        }}
         style={{
           width: 150,
           height: 150,
